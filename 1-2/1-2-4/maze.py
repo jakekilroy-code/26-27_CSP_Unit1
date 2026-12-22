@@ -3,9 +3,15 @@ import random as rand
 
 # Setup Turtles
 maze_drawer = trtl.Turtle()
+maze_runner = trtl.Turtle()
+maze_runner2 = trtl.Turtle()
+maze_runner.penup()
+maze_runner2.penup()
+maze_runner2.color("pink")
+maze_runner.color("peachpuff")
 maze_drawer.left(90)
 maze_drawer.pensize(5)
-
+maze_drawer.speed(0)
 # Defaults
 num_walls = 25
 wall_length = 15
@@ -24,6 +30,32 @@ def draw_barrier(distance):
     maze_drawer.forward(increment * 2)
     maze_drawer.backward(increment * 2)
     maze_drawer.right(90)
+
+def up():
+    maze_runner.setheading(90)
+    maze_runner.forward(20)
+def down():
+    maze_runner.setheading(270)
+    maze_runner.forward(20)
+def left():
+    maze_runner.setheading(180)
+    maze_runner.forward(20)
+def right():
+    maze_runner.setheading(0)
+    maze_runner.forward(20)
+
+def up2():
+    maze_runner2.setheading(90)
+    maze_runner2.forward(20)
+def down2():
+    maze_runner2.setheading(270)
+    maze_runner2.forward(20)
+def left2():
+    maze_runner2.setheading(180)
+    maze_runner2.forward(20)
+def right2():
+    maze_runner2.setheading(0)
+    maze_runner2.forward(20)
 
 for steps in range(num_walls):
     # increment wall-length
@@ -71,4 +103,14 @@ for steps in range(num_walls):
 maze_drawer.hideturtle()
 
 wn = trtl.Screen()
+wn.onkeypress(up, "w")
+wn.onkeypress(down, "s")
+wn.onkeypress(left, "a")
+wn.onkeypress(right, "d")
+wn.onkeypress(up2, "i")
+wn.onkeypress(down2, "k")
+wn.onkeypress(left2, "j")
+wn.onkeypress(right2, "l")
+wn.listen()
+
 wn.mainloop()
